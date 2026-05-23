@@ -1028,13 +1028,54 @@
   const STORAGE_KEY = 'osodesign_briefs';
   const ADMIN_PASS = 'Oso#Lab$2026@';
   const TOTAL_STEPS = 7;
+  const SUPABASE_URL = 'https://mhxwzcrejfngneymtkls.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_xTQzRngulo2awKO28f7qZA_XlYfqF04';
 
   let currentStep = 0;
   let selectedService = '';
   let isAnimating = false;
 
-  function getBriefs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; } }
-  function saveBrief(d) { const b = getBriefs(); b.unshift(d); localStorage.setItem(STORAGE_KEY, JSON.stringify(b)); }
+  async function saveBriefSupabase(d) {
+    try {
+      await fetch(SUPABASE_URL + '/rest/v1/briefs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          fecha: d.fecha, servicio: d.servicio, nombre: d.nombre,
+          empresa: d.empresa, sector: d.sector, producto: d.producto,
+          diferencial: d.diferencial, edad: d.edad, ciudad: d.ciudad,
+          cliente: d.cliente, canales: d.canales, personalidad: d.personalidad,
+          referente: d.referente, competencia: d.competencia, colores: d.colores,
+          nocolor: d.nocolor, estilo: d.estilo, entregables: d.entregables,
+          fecha_entrega: d.fechaEntrega, presupuesto: d.presupuesto,
+          innegociable: d.innegociable, no_quiero: d.noQuiero,
+          extra: d.extra, contacto: d.contacto
+        })
+      });
+    } catch(e) { console.error('Supabase error:', e); }
+  }
+
+  async function getBriefs() {
+    try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/briefs?order=id.desc', {
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY
+        }
+      });
+      return await res.json();
+    } catch(e) { return []; }
+  }
+
+  function saveBrief(d) {
+    const b = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    b.unshift(d); localStorage.setItem(STORAGE_KEY, JSON.stringify(b));
+  }
 
   function updateProgress() {
     const pct = ((currentStep + 1) / TOTAL_STEPS) * 100;
@@ -1133,6 +1174,7 @@
 
     const data = collectData();
     saveBrief(data);
+    saveBriefSupabase(data);
 
     try {
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
@@ -1193,13 +1235,15 @@
     updateProgress();
   }
 
-  function renderPanel() {
-    const briefs = getBriefs();
+  async function renderPanel() {
     const list = document.getElementById('briefList');
     const detail = document.getElementById('briefDetailView');
     detail.innerHTML = '';
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">⏳</div><p>Cargando briefs...</p></div>';
 
-    if (briefs.length === 0) {
+    const briefs = await getBriefs();
+
+    if (!briefs || briefs.length === 0) {
       list.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>Aún no hay briefs recibidos.</p></div>';
       return;
     }
@@ -1214,10 +1258,12 @@
         <p class="brief-card-fecha">${b.fecha}</p>
       </div>
     `).join('');
+
+    window._cachedBriefs = briefs;
   }
 
   function showDetail(i) {
-    const b = getBriefs()[i];
+    const b = window._cachedBriefs[i];
     document.getElementById('briefList').style.display = 'none';
     const detail = document.getElementById('briefDetailView');
     const r = (l, v) => `<div class="detail-row"><span class="detail-label">${l}</span><span class="detail-value">${v}</span></div>`;
