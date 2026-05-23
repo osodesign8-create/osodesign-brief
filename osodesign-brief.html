@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSODESIGN CREATIVE — Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #65FE06;
+    --green-dark: #16BC4E;
+    --black: #050505;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.08);
+    --glass-hover: rgba(255,255,255,0.08);
+    --text: #ffffff;
+    --text-muted: rgba(255,255,255,0.45);
+    --text-hint: rgba(255,255,255,0.25);
+    --chip-bg: rgba(255,255,255,0.05);
+    --chip-border: rgba(255,255,255,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    min-height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(101,254,6,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(22,188,78,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(101,254,6,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Progress Bar */
+  .progress-bar-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.06);
+    z-index: 100;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+    border-radius: 0 2px 2px 0;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 12px rgba(101,254,6,0.6);
+  }
+
+  /* Header */
+  .header {
+    padding: 24px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--green);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text);
+  }
+
+  .logo-text span { color: var(--green); }
+
+  .step-counter {
+    font-size: 12px;
+    color: var(--text-hint);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .step-counter span { color: var(--green); font-weight: 500; }
+
+  /* Main content */
+  .main {
+    flex: 1;
+    padding: 32px 24px 48px;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Screens */
+  .screen {
+    display: none;
+    animation: fadeSlideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .screen.active { display: block; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeSlideOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-20px); }
+  }
+
+  .screen.leaving {
+    display: block;
+    animation: fadeSlideOut 0.25s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+
+  .screen-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .screen-title span { color: var(--green); }
+
+  .screen-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  /* Fields */
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 10px;
+  }
+
+  .field input, .field textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: all 0.25s ease;
+    -webkit-appearance: none;
+  }
+
+  .field input::placeholder, .field textarea::placeholder { color: var(--text-hint); }
+
+  .field input:focus, .field textarea:focus {
+    border-color: rgba(101,254,6,0.4);
+    background: rgba(101,254,6,0.04);
+    box-shadow: 0 0 0 3px rgba(101,254,6,0.08);
+  }
+
+  .field textarea { min-height: 90px; resize: none; }
+
+  /* Service grid */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .service-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 18px 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    user-select: none;
+  }
+
+  .service-card:active { transform: scale(0.97); }
+
+  .service-card .icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+    display: block;
+    filter: grayscale(1) brightness(0.4);
+    transition: filter 0.25s;
+  }
+
+  .service-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 500;
+    transition: color 0.25s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(101,254,6,0.3);
+    background: rgba(101,254,6,0.05);
+  }
+
+  .service-card:hover .icon { filter: grayscale(0) brightness(1); }
+  .service-card:hover p { color: var(--text); }
+
+  .service-card.selected {
+    border-color: var(--green);
+    background: rgba(101,254,6,0.08);
+  }
+
+  .service-card.selected .icon { filter: grayscale(0) brightness(1); }
+  .service-card.selected p { color: var(--text); }
+
+  .service-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .service-card { position: relative; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .chip {
+    padding: 9px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chip:active { transform: scale(0.95); }
+
+  .chip.selected {
+    background: rgba(101,254,6,0.12);
+    color: var(--green);
+    border-color: rgba(101,254,6,0.4);
+    font-weight: 500;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(101,254,6,0.15);
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    position: sticky;
+    bottom: 20px;
+  }
+
+  .btn-back {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .btn-back:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .btn-back:active { transform: scale(0.95); }
+
+  .btn-next {
+    flex: 1;
+    height: 52px;
+    border-radius: 14px;
+    border: none;
+    background: var(--green);
+    color: #050505;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 24px rgba(101,254,6,0.25);
+  }
+
+  .btn-next:hover { background: #7fff1a; box-shadow: 0 4px 32px rgba(101,254,6,0.4); }
+  .btn-next:active { transform: scale(0.97); }
+  .btn-next:disabled { background: rgba(255,255,255,0.08); color: var(--text-hint); box-shadow: none; cursor: not-allowed; }
+
+  /* Send screen */
+  .send-area { margin-top: 28px; }
+
+  .btn-send {
+    width: 100%;
+    height: 56px;
+    border-radius: 16px;
+    border: none;
+    background: var(--green);
+    color: #050505;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 32px rgba(101,254,6,0.3);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-send:hover { background: #7fff1a; box-shadow: 0 4px 40px rgba(101,254,6,0.5); }
+  .btn-send:active { transform: scale(0.98); }
+  .btn-send:disabled { background: rgba(255,255,255,0.08); color: var(--text-hint); box-shadow: none; cursor: not-allowed; }
+
+  .status-msg { font-size: 13px; color: var(--green); margin-top: 12px; text-align: center; min-height: 20px; }
+  .status-msg.error { color: #ff5555; }
+
+  /* Success screen */
+  .success-wrap {
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .success-orb {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(101,254,6,0.1);
+    border: 1px solid rgba(101,254,6,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 36px;
+    box-shadow: 0 0 40px rgba(101,254,6,0.2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(101,254,6,0.2); }
+    50% { box-shadow: 0 0 60px rgba(101,254,6,0.4); }
+  }
+
+  .success-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .success-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* Admin modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .modal-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+
+  .modal input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+
+  .modal input:focus { border-color: rgba(101,254,6,0.4); }
+
+  .modal-btns { display: flex; gap: 10px; }
+
+  .modal-cancel {
+    flex: 1;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .modal-cancel:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+  .modal-confirm {
+    flex: 1;
+    height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: var(--green);
+    color: #050505;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .modal-confirm:hover { background: #7fff1a; }
+  .modal-error { font-size: 12px; color: #ff5555; margin-top: -8px; margin-bottom: 12px; }
+
+  /* Panel */
+  .panel-wrap { padding-top: 8px; }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .panel-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .panel-title span { color: var(--green); }
+
+  .btn-panel-back {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-panel-back:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  .brief-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .brief-card:hover { border-color: rgba(101,254,6,0.3); background: rgba(101,254,6,0.04); }
+  .brief-card:active { transform: scale(0.99); }
+
+  .brief-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .brief-card-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+
+  .brief-badge {
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: rgba(101,254,6,0.1);
+    color: var(--green);
+    border: 1px solid rgba(101,254,6,0.25);
+    font-weight: 600;
+  }
+
+  .brief-card-empresa { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .brief-card-fecha { font-size: 11px; color: var(--text-hint); }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-hint);
+  }
+
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+  .empty-state p { font-size: 14px; }
+
+  .detail-back {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 10px 16px;
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    width: fit-content;
+  }
+
+  .detail-back:hover { color: var(--text); }
+
+  .detail-section { margin-bottom: 20px; }
+
+  .detail-section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(101,254,6,0.1);
+  }
+
+  .detail-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .detail-label { font-size: 12px; color: var(--text-hint); min-width: 110px; flex-shrink: 0; padding-top: 1px; }
+  .detail-value { font-size: 13px; color: var(--text-muted); flex: 1; line-height: 1.5; }
+
+  /* Admin trigger */
+  .admin-trigger {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.15);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 50;
+  }
+
+  .admin-trigger:hover { color: var(--green); border-color: rgba(101,254,6,0.3); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  @media (max-width: 380px) {
+    .main { padding: 24px 16px 48px; }
+    .header { padding: 20px 16px 0; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .screen-title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-fill" id="progressBar" style="width: 14.28%"></div>
+</div>
+
+<div class="app">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🐻</div>
+      <div class="logo-text">OSO<span>DESIGN</span></div>
+    </div>
+    <div class="step-counter" id="stepCounter"><span>1</span> / 7</div>
+  </div>
+
+  <div class="main" id="briefSection">
+
+    <!-- Screen 0: Inicio -->
+    <div class="screen active" id="screen-0">
+      <p class="screen-title">Cuéntanos sobre<br><span>tu proyecto</span></p>
+      <p class="screen-sub">Elige el servicio que necesitas y haremos las preguntas correctas para entender tu visión.</p>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>Tu nombre</label>
+          <input type="text" id="nombre" placeholder="¿Cómo te llamas?" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label>Tu negocio</label>
+          <input type="text" id="empresa" placeholder="Nombre del negocio o empresa" />
+        </div>
+      </div>
+
+      <div class="section-label">Servicio que necesitas</div>
+
+      <div class="service-grid">
+        <div class="service-card" data-service="Identidad de marca / Branding" onclick="selectService(this)">
+          <span class="icon">🎨</span>
+          <p>Identidad de marca</p>
+        </div>
+        <div class="service-card" data-service="Redes sociales" onclick="selectService(this)">
+          <span class="icon">📱</span>
+          <p>Redes sociales</p>
+        </div>
+        <div class="service-card" data-service="Diseño web" onclick="selectService(this)">
+          <span class="icon">🌐</span>
+          <p>Diseño web</p>
+        </div>
+        <div class="service-card" data-service="Packaging" onclick="selectService(this)">
+          <span class="icon">📦</span>
+          <p>Packaging</p>
+        </div>
+        <div class="service-card" data-service="Marketing" onclick="selectService(this)">
+          <span class="icon">📣</span>
+          <p>Marketing</p>
+        </div>
+        <div class="service-card" data-service="Piezas gráficas" onclick="selectService(this)">
+          <span class="icon">🖼️</span>
+          <p>Piezas gráficas</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-next" onclick="nextStep()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Screen 1: Negocio -->
+    <div class="screen" id="screen-1">
+      <p class="screen-title">Tu <span>negocio</span></p>
+      <p class="screen-sub">Cuéntanos de qué trata tu emprendimiento con tus propias palabras.</p>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>Sector</label>
+          <input type="text" id="sector" placeholder="Ej: Restaurantes, moda, tecnología..." />
+        </div>
+        <div class="field">
+          <label>¿Qué vendes o qué servicio ofreces?</label>
+          <textarea id="producto" placeholder="Explícalo como si se lo contaras a alguien que no sabe nada de tu negocio."></textarea>
+        </div>
+        <div class="field">
+          <label>¿Por qué te elegirían a ti?</label>
+          <textarea id="diferencial" placeholder="Tu diferencial, lo que te hace especial."></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep()">←</button>
+        <button class="btn-next" onclick="nextStep()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Screen 2: Público -->
+    <div class="screen" id="screen-2">
+      <p class="screen-title">Tu <span>público</span></p>
+      <p class="screen-sub">Para diseñar bien necesito saber quién lo va a ver.</p>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>Edad de tus clientes</label>
+          <input type="text" id="edad" placeholder="Ej: 25–40 años" />
+        </div>
+        <div class="field">
+          <label>Ciudad o región</label>
+          <input type="text" id="ciudad" placeholder="Ej: Cali, Colombia" autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label>Describe a tu cliente ideal</label>
+          <textarea id="cliente" placeholder="¿Es hombre o mujer? ¿Qué le gusta? ¿Cómo es su estilo de vida?"></textarea>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top: 20px;">¿Dónde aparecerá tu marca?</div>
+      <div class="chips" id="canalesChips">
+        <div class="chip" onclick="toggleChip(this)">Instagram / TikTok</div>
+        <div class="chip" onclick="toggleChip(this)">Local físico</div>
+        <div class="chip" onclick="toggleChip(this)">Página web</div>
+        <div class="chip" onclick="toggleChip(this)">Tienda online</div>
+        <div class="chip" onclick="toggleChip(this)">Empaques / etiquetas</div>
+        <div class="chip" onclick="toggleChip(this)">Tarjetas / papelería</div>
+        <div class="chip" onclick="toggleChip(this)">Uniformes / ropa</div>
+        <div class="chip" onclick="toggleChip(this)">Vehículos / rotulación</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep()">←</button>
+        <button class="btn-next" onclick="nextStep()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Personalidad -->
+    <div class="screen" id="screen-3">
+      <p class="screen-title">Personalidad<br>de <span>marca</span></p>
+      <p class="screen-sub">Imagina que tu marca es una persona. ¿Cómo sería?</p>
+
+      <div class="section-label">¿Cómo quieres que te sientan? (máx. 3)</div>
+      <div class="chips" id="personalidadChips" style="margin-bottom: 24px;">
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Elegante</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Fresca y joven</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Confiable</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Divertida</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Lujosa</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Natural</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Tecnológica</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Poderosa</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Minimalista</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Atrevida</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Femenina</div>
+        <div class="chip" onclick="toggleChip(this,3,'personalidadChips')">Cercana</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>¿Qué marca admiras por su imagen visual?</label>
+          <textarea id="referente" placeholder="No tiene que ser del mismo sector. ¿Por qué te gusta?"></textarea>
+        </div>
+        <div class="field">
+          <label>¿Tienes competencia directa?</label>
+          <input type="text" id="competencia" placeholder="Nombre de marcas competidoras" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep()">←</button>
+        <button class="btn-next" onclick="nextStep()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Screen 4: Estética -->
+    <div class="screen" id="screen-4">
+      <p class="screen-title">Colores y <span>estética</span></p>
+      <p class="screen-sub">Ayúdame a entender qué tipo de imagen te imaginas para tu marca.</p>
+
+      <div class="section-label">¿Qué paleta te atrae?</div>
+      <div class="chips" id="coloresChips" style="margin-bottom: 24px;">
+        <div class="chip" onclick="toggleChip(this)">🟤 Tierra / cálidos</div>
+        <div class="chip" onclick="toggleChip(this)">🔵 Azules / corporativos</div>
+        <div class="chip" onclick="toggleChip(this)">⚫ Negros / oscuros</div>
+        <div class="chip" onclick="toggleChip(this)">⚪ Blancos / neutros</div>
+        <div class="chip" onclick="toggleChip(this)">🟢 Verdes / naturales</div>
+        <div class="chip" onclick="toggleChip(this)">🩷 Rosados / suaves</div>
+        <div class="chip" onclick="toggleChip(this)">🟣 Morados / creativos</div>
+        <div class="chip" onclick="toggleChip(this)">🟡 Amarillos / vibrantes</div>
+        <div class="chip" onclick="toggleChip(this)">🔴 Rojos / energía</div>
+      </div>
+
+      <div class="section-label">Estilo visual</div>
+      <div class="chips" id="estiloChips" style="margin-bottom: 24px;">
+        <div class="chip" onclick="toggleChip(this)">Minimalista</div>
+        <div class="chip" onclick="toggleChip(this)">Vintage / retro</div>
+        <div class="chip" onclick="toggleChip(this)">Moderno / geométrico</div>
+        <div class="chip" onclick="toggleChip(this)">Orgánico / ilustrado</div>
+        <div class="chip" onclick="toggleChip(this)">Lujoso / premium</div>
+        <div class="chip" onclick="toggleChip(this)">Colorido / expresivo</div>
+        <div class="chip" onclick="toggleChip(this)">Solo tipografía</div>
+        <div class="chip" onclick="toggleChip(this)">Trendy / redes</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>¿Algún color que definitivamente NO quieres?</label>
+          <input type="text" id="nocolor" placeholder="Ej: nada rosado, nada muy oscuro..." />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep()">←</button>
+        <button class="btn-next" onclick="nextStep()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Screen 5: Entregables -->
+    <div class="screen" id="screen-5">
+      <p class="screen-title">¿Qué<br><span>necesitas?</span></p>
+      <p class="screen-sub">Cuéntame qué materiales necesitas recibir y para cuándo.</p>
+
+      <div class="section-label">Materiales</div>
+      <div class="chips" id="entregablesChips" style="margin-bottom: 24px;">
+        <div class="chip" onclick="toggleChip(this)">Logo PNG / JPG</div>
+        <div class="chip" onclick="toggleChip(this)">Archivos editables (AI / PSD)</div>
+        <div class="chip" onclick="toggleChip(this)">Versión blanco y negro</div>
+        <div class="chip" onclick="toggleChip(this)">Versión horizontal y vertical</div>
+        <div class="chip" onclick="toggleChip(this)">Manual de marca</div>
+        <div class="chip" onclick="toggleChip(this)">Paleta de colores</div>
+        <div class="chip" onclick="toggleChip(this)">Tipografías</div>
+        <div class="chip" onclick="toggleChip(this)">Plantillas para redes</div>
+        <div class="chip" onclick="toggleChip(this)">Tarjeta personal</div>
+      </div>
+
+      <div class="section-label">Presupuesto</div>
+      <div class="chips" id="presupuestoChips" style="margin-bottom: 24px;">
+        <div class="chip" onclick="toggleChip(this,1,'presupuestoChips')">Menos de $500.000</div>
+        <div class="chip" onclick="toggleChip(this,1,'presupuestoChips')">$500.000 – $1.500.000</div>
+        <div class="chip" onclick="toggleChip(this,1,'presupuestoChips')">$1.500.000 – $3.000.000</div>
+        <div class="chip" onclick="toggleChip(this,1,'presupuestoChips')">Más de $3.000.000</div>
+        <div class="chip" onclick="toggleChip(this,1,'presupuestoChips')">No lo tengo definido</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>¿Para cuándo lo necesitas?</label>
+          <input type="text" id="fecha" placeholder="Ej: en 2 semanas, para el 15 de junio..." />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-back" onclick="prevStep()">←</button>
+        <button class="btn-next" onclick="nextStep()">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- Screen 6: Detalles finales -->
+    <div class="screen" id="screen-6">
+      <p class="screen-title">Detalles<br><span>finales</span></p>
+      <p class="screen-sub">Estas últimas preguntas me ayudan a no cometer errores y sorprenderte con el resultado.</p>
+
+      <div class="glass-card">
+        <div class="field">
+          <label>¿Algo innegociable?</label>
+          <textarea id="innegociable" placeholder="Ej: un animal, el nombre completo, un color específico de tu familia..."></textarea>
+        </div>
+        <div class="field">
+          <label>¿Algo que definitivamente NO quieras?</label>
+          <textarea id="noQuiero" placeholder="Sé específico, esto es muy importante."></textarea>
+        </div>
+        <div class="field">
+          <label>¿Algo más que quieras contarme?</label>
+          <textarea id="extra" placeholder="Una sensación, una historia, lo que sueñas que sea tu marca..."></textarea>
+        </div>
+        <div class="field">
+          <label>Tu WhatsApp o correo</label>
+          <input type="text" id="contacto" placeholder="Para hacerte seguimiento" autocomplete="tel" />
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 0;">
+        <button class="btn-back" onclick="prevStep()">←</button>
+      </div>
+
+      <div class="send-area">
+        <button class="btn-send" id="btnEnviar" onclick="sendAll()">✉ Enviar brief</button>
+        <p class="status-msg" id="statusMsg"></p>
+      </div>
+    </div>
+
+    <!-- Screen success -->
+    <div class="screen" id="screen-success">
+      <div class="success-wrap">
+        <div class="success-orb">✓</div>
+        <p class="success-title">¡Brief enviado!</p>
+        <p class="success-sub">Gracias por tomarte el tiempo.<br>Nos pondremos en contacto<br>muy pronto.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Panel section -->
+  <div class="main" id="panelSection" style="display:none;">
+    <div class="panel-wrap">
+      <div class="panel-header">
+        <p class="panel-title"><span>Panel</span> de briefs</p>
+        <button class="btn-panel-back" onclick="showBrief()">← Salir</button>
+      </div>
+      <div id="briefList"></div>
+      <div id="briefDetailView"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Admin modal -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <p class="modal-title">🔒 Acceso Admin</p>
+    <p class="modal-sub">Ingresa la contraseña para continuar</p>
+    <input type="password" id="adminPass" placeholder="••••••••••" onkeydown="if(event.key==='Enter')checkPass()" />
+    <p class="modal-error" id="passError"></p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="modal-confirm" onclick="checkPass()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<button class="admin-trigger" onclick="openModal()" title="Admin">⚙</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init('P7K6POANYABUKRJCi');
+
+  const SERVICE_ID = 'service_0laumzj';
+  const TEMPLATE_ID = 'template_ynl4p3i';
+  const WA_NUMBER = '573214909747';
+  const STORAGE_KEY = 'osodesign_briefs';
+  const ADMIN_PASS = 'Oso#Lab$2026@';
+  const TOTAL_STEPS = 7;
+
+  let currentStep = 0;
+  let selectedService = '';
+  let isAnimating = false;
+
+  function getBriefs() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; } }
+  function saveBrief(d) { const b = getBriefs(); b.unshift(d); localStorage.setItem(STORAGE_KEY, JSON.stringify(b)); }
+
+  function updateProgress() {
+    const pct = ((currentStep + 1) / TOTAL_STEPS) * 100;
+    document.getElementById('progressBar').style.width = Math.min(pct, 100) + '%';
+    const counter = document.getElementById('stepCounter');
+    if (currentStep < TOTAL_STEPS) {
+      counter.innerHTML = '<span>' + (currentStep + 1) + '</span> / ' + TOTAL_STEPS;
+    } else {
+      counter.innerHTML = '';
+    }
+  }
+
+  function showScreen(n) {
+    const curr = document.querySelector('.screen.active');
+    const next = n >= TOTAL_STEPS ? document.getElementById('screen-success') : document.getElementById('screen-' + n);
+
+    if (curr) {
+      curr.classList.add('leaving');
+      setTimeout(() => { curr.classList.remove('active', 'leaving'); }, 250);
+    }
+
+    setTimeout(() => {
+      next.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      isAnimating = false;
+    }, 200);
+
+    updateProgress();
+  }
+
+  function nextStep() {
+    if (isAnimating) return;
+    if (currentStep === 0 && !selectedService) { alert('Por favor selecciona un servicio.'); return; }
+    isAnimating = true;
+    currentStep++;
+    showScreen(currentStep);
+  }
+
+  function prevStep() {
+    if (isAnimating || currentStep <= 0) return;
+    isAnimating = true;
+    currentStep--;
+    showScreen(currentStep);
+  }
+
+  function selectService(el) {
+    document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedService = el.dataset.service;
+  }
+
+  function toggleChip(el, max, groupId) {
+    if (el.classList.contains('selected')) { el.classList.remove('selected'); return; }
+    if (max && groupId) {
+      const sel = document.querySelectorAll('#' + groupId + ' .chip.selected');
+      if (sel.length >= max) sel[0].classList.remove('selected');
+    }
+    el.classList.add('selected');
+  }
+
+  function getChips(id) {
+    return Array.from(document.querySelectorAll('#' + id + ' .chip.selected'))
+      .map(c => c.textContent.replace(/^[^\w\s]/u,'').trim()).join(', ') || 'No especificado';
+  }
+
+  function val(id) { return document.getElementById(id)?.value?.trim() || 'No especificado'; }
+
+  function collectData() {
+    return {
+      fecha: new Date().toLocaleString('es-CO'),
+      servicio: selectedService, nombre: val('nombre'), empresa: val('empresa'),
+      sector: val('sector'), producto: val('producto'), diferencial: val('diferencial'),
+      edad: val('edad'), ciudad: val('ciudad'), cliente: val('cliente'),
+      canales: getChips('canalesChips'), personalidad: getChips('personalidadChips'),
+      referente: val('referente'), competencia: val('competencia'),
+      colores: getChips('coloresChips'), nocolor: val('nocolor'), estilo: getChips('estiloChips'),
+      entregables: getChips('entregablesChips'), fechaEntrega: val('fecha'),
+      presupuesto: getChips('presupuestoChips'), innegociable: val('innegociable'),
+      noQuiero: val('noQuiero'), extra: val('extra'), contacto: val('contacto')
+    };
+  }
+
+  function buildHTML(d) {
+    const s = (l, v) => `<div style="display:flex;gap:8px;margin-bottom:8px;align-items:flex-start;"><span style="font-size:12px;color:#999;min-width:130px;flex-shrink:0;">${l}</span><span style="font-size:13px;color:#222;flex:1;">${v}</span></div>`;
+    const sec = (t, rows) => `<div style="margin-bottom:24px;"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#65FE06;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #f0f0f0;">${t}</div>${rows}</div>`;
+    return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;background:#f4f4f4;padding:20px;margin:0;"><div style="max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;"><div style="background:#050505;padding:28px 32px;"><div style="font-family:Arial,sans-serif;font-size:20px;font-weight:900;color:#fff;letter-spacing:2px;">OSO<span style="color:#65FE06;">DESIGN</span> CREATIVE</div><div style="background:#65FE06;color:#050505;font-size:11px;font-weight:700;padding:4px 14px;border-radius:100px;display:inline-block;margin-top:10px;">${d.servicio}</div></div><div style="padding:28px 32px;">${sec('Cliente',s('Nombre',d.nombre)+s('Empresa',d.empresa)+s('Contacto',d.contacto)+s('Fecha',d.fecha))}${sec('Negocio',s('Sector',d.sector)+s('Producto/Servicio',d.producto)+s('Diferencial',d.diferencial))}${sec('Público',s('Edad',d.edad)+s('Ciudad',d.ciudad)+s('Cliente ideal',d.cliente)+s('Canales',d.canales))}${sec('Personalidad',s('Sensaciones',d.personalidad)+s('Referente visual',d.referente)+s('Competencia',d.competencia))}${sec('Estética',s('Colores',d.colores)+s('Colores NO',d.nocolor)+s('Estilo',d.estilo))}${sec('Entregables',s('Materiales',d.entregables)+s('Fecha entrega',d.fechaEntrega)+s('Presupuesto',d.presupuesto))}${sec('Detalles finales',s('Innegociable',d.innegociable)+s('No quiero',d.noQuiero)+s('Adicional',d.extra))}</div><div style="background:#050505;padding:16px 32px;text-align:center;"><p style="color:#444;font-size:11px;">Brief generado por <span style="color:#65FE06;">OSODESIGN CREATIVE</span> — ${d.fecha}</p></div></div></body></html>`;
+  }
+
+  async function sendAll() {
+    const btn = document.getElementById('btnEnviar');
+    const status = document.getElementById('statusMsg');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    status.textContent = '';
+    status.className = 'status-msg';
+
+    const data = collectData();
+    saveBrief(data);
+
+    try {
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+        nombre: data.nombre,
+        servicio: data.servicio,
+        contenido: buildHTML(data)
+      });
+
+      const waMsg = `*Nuevo brief recibido* ✅\n\n*Cliente:* ${data.nombre}\n*Empresa:* ${data.empresa}\n*Servicio:* ${data.servicio}\n*Presupuesto:* ${data.presupuesto}\n\nRevisa tu correo osodesign8@gmail.com para ver el detalle completo.`;
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMsg), '_blank');
+
+      currentStep = TOTAL_STEPS;
+      showScreen(currentStep);
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('stepCounter').innerHTML = '';
+    } catch(err) {
+      status.textContent = 'Error al enviar. Intenta de nuevo.';
+      status.className = 'status-msg error';
+      btn.disabled = false;
+      btn.textContent = '✉ Enviar brief';
+    }
+  }
+
+  function openModal() {
+    document.getElementById('adminModal').classList.add('active');
+    document.getElementById('adminPass').value = '';
+    document.getElementById('passError').textContent = '';
+    setTimeout(() => document.getElementById('adminPass').focus(), 100);
+  }
+
+  function closeModal() {
+    document.getElementById('adminModal').classList.remove('active');
+  }
+
+  function checkPass() {
+    const pass = document.getElementById('adminPass').value;
+    if (pass === ADMIN_PASS) {
+      closeModal();
+      showPanel();
+    } else {
+      document.getElementById('passError').textContent = 'Contraseña incorrecta.';
+      document.getElementById('adminPass').value = '';
+      document.getElementById('adminPass').focus();
+    }
+  }
+
+  function showPanel() {
+    document.getElementById('briefSection').style.display = 'none';
+    document.getElementById('panelSection').style.display = 'block';
+    document.getElementById('progressBar').style.width = '0';
+    document.getElementById('stepCounter').innerHTML = '';
+    renderPanel();
+  }
+
+  function showBrief() {
+    document.getElementById('panelSection').style.display = 'none';
+    document.getElementById('briefSection').style.display = 'block';
+    updateProgress();
+  }
+
+  function renderPanel() {
+    const briefs = getBriefs();
+    const list = document.getElementById('briefList');
+    const detail = document.getElementById('briefDetailView');
+    detail.innerHTML = '';
+
+    if (briefs.length === 0) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>Aún no hay briefs recibidos.</p></div>';
+      return;
+    }
+
+    list.innerHTML = briefs.map((b, i) => `
+      <div class="brief-card" onclick="showDetail(${i})">
+        <div class="brief-card-top">
+          <span class="brief-card-name">${b.nombre}</span>
+          <span class="brief-badge">${b.servicio}</span>
+        </div>
+        <p class="brief-card-empresa">${b.empresa}</p>
+        <p class="brief-card-fecha">${b.fecha}</p>
+      </div>
+    `).join('');
+  }
+
+  function showDetail(i) {
+    const b = getBriefs()[i];
+    document.getElementById('briefList').style.display = 'none';
+    const detail = document.getElementById('briefDetailView');
+    const r = (l, v) => `<div class="detail-row"><span class="detail-label">${l}</span><span class="detail-value">${v}</span></div>`;
+    const sec = (t, rows) => `<div class="detail-section"><p class="detail-section-title">${t}</p>${rows}</div>`;
+    detail.innerHTML = `
+      <button class="detail-back" onclick="backToList()">← Volver</button>
+      ${sec('Cliente', r('Nombre',b.nombre)+r('Empresa',b.empresa)+r('Contacto',b.contacto)+r('Servicio',b.servicio)+r('Fecha',b.fecha))}
+      ${sec('Negocio', r('Sector',b.sector)+r('Producto',b.producto)+r('Diferencial',b.diferencial))}
+      ${sec('Público', r('Edad',b.edad)+r('Ciudad',b.ciudad)+r('Cliente ideal',b.cliente)+r('Canales',b.canales))}
+      ${sec('Personalidad', r('Sensaciones',b.personalidad)+r('Referente',b.referente)+r('Competencia',b.competencia))}
+      ${sec('Estética', r('Colores',b.colores)+r('Colores NO',b.nocolor)+r('Estilo',b.estilo))}
+      ${sec('Entregables', r('Materiales',b.entregables)+r('Fecha entrega',b.fechaEntrega)+r('Presupuesto',b.presupuesto))}
+      ${sec('Detalles finales', r('Innegociable',b.innegociable)+r('No quiero',b.noQuiero)+r('Adicional',b.extra))}
+    `;
+  }
+
+  function backToList() {
+    document.getElementById('briefList').style.display = 'block';
+    document.getElementById('briefDetailView').innerHTML = '';
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
